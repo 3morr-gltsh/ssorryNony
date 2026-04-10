@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أنا آسف</title>
+    <style>
+        :root {
+            --pink-light: #ffe4e1;
+            --pink-main: #ffb6c1;
+            --pink-dark: #ff69b4;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--pink-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .bow {
+            position: fixed;
+            top: -50px;
+            font-size: 24px;
+            color: var(--pink-dark);
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid var(--pink-main);
+            z-index: 10;
+            max-width: 500px;
+            display: none; 
+            margin: 20px auto;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--pink-dark); margin-bottom: 20px; }
+        p { 
+            color: #555; 
+            line-height: 1.8; 
+            font-size: 1.1rem; 
+            word-wrap: break-word;
+        }
+
+        /* تنسيق الأزرار */
+        .btn {
+            background-color: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            z-index: 20;
+            margin: 10px; /* مسافة بين الزرارين */
+            display: block; /* عشان يجوا تحت بعض */
+            width: fit-content;
+        }
+
+        .btn:hover { transform: scale(1.1); background-color: #ff1493; }
+        
+        .footer-heart {
+            font-size: 2.5rem;
+            margin-top: 20px;
+            color: var(--pink-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <button id="start-btn" class="btn">دوسي هنا ينوني 💖</button>
+
+    <button id="music-btn" class="btn">شغل الاغنيههه</button>
+
+    <div class="container" id="main-content">
+        <h1>انا آسف يحبيبي</h1>
+        <p>
+            مقدرش أشوفك زعلانة مني.. <br>
+            انتي عارفة إنك غالية عندي قد إيه، <br>
+            والدنيا بتبقى وحشة من غير ضحكتك. <br>
+            حقك عليا يحبيبي انا عارف ان الفتره ده انا مكنتش كويس و عارف غلطي بس اوعدك كل حاجه هتتصلح و مش هسيبك زعلانه تاني انا كل زعلك ده يهمني و يهمني اخليكي دايما اكتر واحده مبسوطه فالدنيا ده هدفي و هيفضل هدفي ياغلي ما ليا و انا عمري ميهملي عيني غير اني اشوفك و اني اخليكي مبسوطه يحبيبي حقك عليا بجد انا غلطت و فوق كدا خليتك تسهري زعلانه حقك حقك حقك عليا اني وصلتك لكدا و انا هصلح كل ده و ميهمنيش حاجه قد اني اشوفك مبسوطه مبسوطههه بكل الطرقق و اخليكي عايشه احسن حياه كدا و تفضلي تغنيلي بينك فلافيويونكيورن زي مانتي كدا انا بحبك و بحب كل حاجه بتعمليها عشاني و مقاوحتك معافرتك عشاني و بقدر و هفضل مقدر كل حاجه بتعمليها عشاني و عمري مهفكر ب اي شكل فحاجع وحشه لانك دايما متاكد انك بتعملي كل حاجه ممكنه عشاني و كل معافره ممكنه عشاني و انا دايما كل اساراري و كل حجاتي معاكي انتي وبسس حتي اني مبقتش بكتب فنوته لا انا بقيت اعين كل اسراري معاكي و كل حياتي عموما معاكي لانك اغلي ما ليا و ميملاش عيني غيرك انتي و بس وهتفضلي اغلي و اجمل نوني محدش غيرك هيملي عيني بعشقكككك و اسف و حقك عليا كمان مرا يحبييبيييي بحبككككككك ينونيييييييي.
+        </p>
+        <div class="footer-heart">بحبك يحبيبي 💖</div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="D:\projects\sorry\FPMV_ _PFUDOR_.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const startBtn = document.getElementById('start-btn');
+        const musicBtn = document.getElementById('music-btn');
+        const content = document.getElementById('main-content');
+        const music = document.getElementById('bg-music');
+
+        // وظيفة زرار "دوسي هنا ينوني"
+        startBtn.addEventListener('click', () => {
+            startBtn.style.display = 'none';
+            musicBtn.style.display = 'none'; // نخفي زرار المزيكا كمان لما الكلام يظهر
+            content.style.display = 'block';
+            startBows();
+        });
+
+        // وظيفة زرار "شغل الاغنيههه" الجديد
+        musicBtn.addEventListener('click', () => {
+            music.play().catch(error => {
+                console.log("الأتوبلاي ممنوع، لكن المفروض يشتغل بعد الكليك:", error);
+            });
+            // اختياري: ممكن تخلي الزرار يختفي بعد ما يدوس عليه عشان ميزحمش الشاشة
+            musicBtn.innerText = "الأغنية شغالة... 🎵";
+            musicBtn.style.opacity = "0.7";
+        });
+
+        function createBow() {
+            const bow = document.createElement('div');
+            bow.classList.add('bow');
+            bow.innerText = '🎀'; 
+            bow.style.left = Math.random() * 100 + 'vw';
+            bow.style.animationDuration = Math.random() * 3 + 2 + 's';
+            bow.style.opacity = Math.random();
+            document.body.appendChild(bow);
+
+            setTimeout(() => {
+                bow.remove();
+            }, 5000);
+        }
+
+        function startBows() {
+            setInterval(createBow, 300);
+        }
+    </script>
+</body>
+</html>
